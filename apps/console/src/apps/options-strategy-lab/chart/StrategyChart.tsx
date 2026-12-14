@@ -22,6 +22,7 @@ import { findBreakEvenPoints, formatAxisTick, isGreekMode } from '../logic/chart
 import type { ChartMode, ChartScaleMode, ModelParams, PositionRow } from '../types';
 import StrategyChartControls from './StrategyChartControls';
 import StrategyTooltip from './StrategyTooltip';
+import InfoPopover from '../components/InfoPopover';
 import { buildStrategySeries, getStrategyXDomain, strategyChartModes } from './strategySeries';
 import useStrategyChartInteraction from './useStrategyChartInteraction';
 
@@ -173,7 +174,25 @@ function StrategyChart({ rows, params, setParams, modes, setModes, scaleMode, se
     <section className="card chart-card">
       <div className="chart-header">
         <div>
-          <h2>{chartTitle}</h2>
+          <h2 className="chart-title-with-help">
+            {chartTitle}
+            {selectedModeDefinitions.length > 1 ? (
+              <InfoPopover
+                label="多曲線比較說明"
+                text="在同一個標的價格下，比較各指標的變化。不同指標的單位可能不同，切換到標準化刻度可比較曲線形狀。"
+              />
+            ) : isGreekMode(currentMode.key) ? (
+              <InfoPopover
+                label={`${chartTitle}說明`}
+                text={`橫軸是標的價格，曲線顯示目前模型條件下，整體部位的 ${currentMode.label} 如何隨標的價格變化。可在「策略總資訊」查看 Greeks 的意義。`}
+              />
+            ) : (
+              <InfoPopover
+                label="損益曲線說明"
+                text="「目前損益」會隨剩餘天數與隱含波動率改變。「到期價值」則按到期時的標的價格計算。兩條曲線都已扣除建倉成本，可從「顯示曲線」切換查看。"
+              />
+            )}
+          </h2>
           <p>{isExpired ? '到期日已到，Greeks 不再以 Black-Scholes 模型顯示' : '根據左側部位與模型參數即時更新'}</p>
         </div>
         <StrategyChartControls

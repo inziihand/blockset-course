@@ -19,6 +19,7 @@ import { templateRows } from './logic/strategyTemplates';
 import FileMenu from './components/FileMenu';
 import TemplateMenu from './components/StrategyTemplateMenu';
 import ToolMenu from './components/ToolMenu';
+import LabToolbar from './components/LabToolbar';
 import PositionMatrix from './components/PositionPanel';
 import ParameterPanel from './components/ModelParamsPanel';
 import StrategyChart from './components/StrategyChart';
@@ -116,7 +117,8 @@ export function OptionsStrategyLab({
   const [panelsSwapped, setPanelsSwapped] = useState(false);
   const [useVerticalSwapIcon, setUseVerticalSwapIcon] = useState(false);
   const [showIvCalculator, setShowIvCalculator] = useState(false);
-  const [lockedFeature, setLockedFeature] = useState('');
+  const [courseDialog, setCourseDialog] = useState<{ feature?: string } | null>(null);
+  const showCourseAccess = (feature: string) => setCourseDialog({ feature });
   const [currentStrategy, setCurrentStrategy] = useState<CurrentStrategyDocument | null>(null);
   const [draftStrategyName, setDraftStrategyName] = useState('');
   const [savedDraftSignature, setSavedDraftSignature] = useState(() => draftSignature(createInitialDraft()));
@@ -569,7 +571,7 @@ export function OptionsStrategyLab({
   return (
     <>
       <AppHeaderActions className="options-strategy-lab-root options-header-actions">
-        <div className="toolbar">
+        <LabToolbar onTutorial={() => setCourseDialog({})}>
           <FileMenu
             pending={filePending || loadingStrategies}
             currentName={currentStrategy?.name ?? draftStrategyName}
@@ -583,7 +585,7 @@ export function OptionsStrategyLab({
           <TemplateMenu
             hasCourseAccess={hasCourseAccess}
             onApplyTemplate={applyTemplate}
-            onRequireCourseAccess={setLockedFeature}
+            onRequireCourseAccess={showCourseAccess}
           />
           <ToolMenu onOpenIvCalculator={() => setShowIvCalculator(true)} />
           <button
@@ -596,8 +598,9 @@ export function OptionsStrategyLab({
           >
             <ArrowLeftRight className="panel-swap-icon panel-swap-icon-horizontal" size={15} strokeWidth={2} aria-hidden="true" />
             <ArrowUpDown className="panel-swap-icon panel-swap-icon-vertical" size={15} strokeWidth={2} aria-hidden="true" />
+            <span>對調</span>
           </button>
-        </div>
+        </LabToolbar>
       </AppHeaderActions>
       <main className="options-strategy-lab-root">
       <div ref={workspaceRef} className={`workspace${panelsSwapped ? ' panels-swapped' : ''}`}>
@@ -626,7 +629,7 @@ export function OptionsStrategyLab({
             entryCost={entryCost}
             underlyingQty={underlyingQty}
             hasCourseAccess={hasCourseAccess}
-            onRequireCourseAccess={setLockedFeature}
+            onRequireCourseAccess={showCourseAccess}
           />
           <StrategySummaryPanel
             greeks={greeks}
@@ -647,11 +650,11 @@ export function OptionsStrategyLab({
         />
       ) : null}
 
-      {lockedFeature ? (
+      {courseDialog ? (
         <CourseAccessDialog
-          feature={lockedFeature}
+          feature={courseDialog.feature}
           isSignedIn={isSignedIn}
-          onClose={() => setLockedFeature('')}
+          onClose={() => setCourseDialog(null)}
           onOpenAccount={onOpenAppMenu}
         />
       ) : null}

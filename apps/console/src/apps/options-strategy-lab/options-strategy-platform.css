@@ -160,10 +160,37 @@
 }
 
 .options-strategy-lab-root .toolbar {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.options-strategy-lab-root .toolbar .tutorial-button {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-accent-hover);
+  white-space: nowrap;
+}
+
+.options-strategy-lab-root .lab-actions {
+  position: relative;
+}
+
+.options-strategy-lab-root .lab-actions .lab-more,
+.options-strategy-lab-root .panel-swap-button > span {
+  display: none;
+}
+
+.options-strategy-lab-root .lab-controls > button,
+.options-strategy-lab-root .lab-controls > .tool-menu > button {
+  min-height: 44px;
+}
+
+[data-theme="dark"] .options-strategy-lab-root .course-access-dialog .course-preview {
+  color: var(--color-page-base);
 }
 
 .options-strategy-lab-root .toolbar button,
@@ -349,6 +376,14 @@
 }
 
 @media (max-width: 900px) {
+  .options-strategy-lab-root .toolbar .tutorial-button {
+    padding: 0;
+  }
+
+  .options-strategy-lab-root .toolbar .tutorial-button span {
+    display: none;
+  }
+
   .options-strategy-lab-root.options-header-actions .toolbar > .tool-menu > button {
     min-width: 40px;
     padding-inline: 10px;
@@ -357,6 +392,59 @@
 
   .options-strategy-lab-root.options-header-actions .toolbar > .tool-menu > button > svg {
     display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .options-strategy-lab-root .lab-actions .lab-more {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .options-strategy-lab-root .lab-controls {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(264px, calc(100vw - 112px));
+    padding: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--color-border-shell);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-card-strong);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .options-strategy-lab-root .lab-controls[data-expanded="true"] {
+    display: grid;
+  }
+
+  .options-strategy-lab-root .lab-controls > .tool-menu {
+    position: static;
+  }
+
+  .options-strategy-lab-root.options-header-actions .lab-controls > .tool-menu > button,
+  .options-strategy-lab-root .lab-controls .panel-swap-button {
+    width: 100%;
+    padding-inline: 2px;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .options-strategy-lab-root .lab-controls .panel-swap-button > span {
+    display: inline;
+  }
+
+  .options-strategy-lab-root .lab-controls .tool-menu-panel {
+    width: 100%;
+    min-width: 0;
+    max-height: min(350px, calc(100dvh - 226px));
+  }
+
+  .options-strategy-lab-root .lab-controls .tool-menu-panel button {
+    white-space: normal;
+    min-height: 44px;
   }
 }
 

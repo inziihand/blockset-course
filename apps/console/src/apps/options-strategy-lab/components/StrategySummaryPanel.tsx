@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { Greeks, PositionRow } from '../types';
 import { fmt } from '../shared/utils/format';
+import InfoPopover from './InfoPopover';
 
 function StrategySummaryPanel({
   greeks,
@@ -37,6 +38,18 @@ function StrategySummaryPanel({
     <section className="card summary-panel compact-summary-panel">
       <div className="summary-header compact-summary-header">
         <h2>策略總資訊</h2>
+        <div className="summary-field-help">
+          <InfoPopover
+            label="建倉成本說明"
+            triggerText="建倉成本"
+            text="目前損益等於策略價格減去建倉成本。建倉成本預設為 0，所以一開始就可能顯示損益。建立部位後，點「策略價格」右側的 →，就能以當下價格為基準，讓模擬損益從 0 開始。"
+          />
+          <InfoPopover
+            label="Greeks 說明"
+            triggerText="Greeks"
+            text="Delta 估算標的價格每變動一單位時，策略價格的變化。Gamma 衡量 Delta 的變化。Theta 估算經過一天的影響，Vega 和 Rho 則分別估算波動率和利率上升一個百分點的影響。每項估算都假設其他條件不變。"
+          />
+        </div>
       </div>
 
       <div className="summary-metrics" aria-label="Strategy summary metrics">

@@ -1511,8 +1511,20 @@ h2 { font-size: 17px; font-weight: 800; }
   box-shadow: 0 26px 80px var(--shadow-color-22);
 }
 .course-access-dialog {
-  position: relative;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
   width: min(500px, calc(100vw - 40px));
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  color: var(--color-text-primary);
+}
+.course-access-dialog::backdrop {
+  background: var(--color-overlay-soft);
+  backdrop-filter: blur(4px);
+}
+.course-access-content {
   padding-top: 22px;
 }
 .course-access-mark {
@@ -1532,7 +1544,7 @@ h2 { font-size: 17px; font-weight: 800; }
 }
 .course-access-copy > small {
   color: var(--color-accent-hover);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 850;
 }
 .course-access-copy h2 {
@@ -1548,14 +1560,59 @@ h2 { font-size: 17px; font-weight: 800; }
 }
 .course-access-copy .course-access-help {
   margin-top: 8px;
-  color: var(--color-text-muted);
-  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
 }
-.course-access-actions {
-  padding-top: 0;
+.course-topics {
+  display: grid;
+  gap: 10px;
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 0;
+  text-align: left;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.course-topics li {
+  display: flex;
+  gap: 10px;
+}
+.course-topics svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--color-accent);
+}
+.course-access-dialog .course-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: none;
+  background: var(--color-accent-hover);
+}
+.course-access-dialog .course-preview:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.course-access-dialog .course-preview:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.modal-actions.course-access-actions {
+  padding-inline: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 .course-access-actions button {
+  flex: 1 1 auto;
   display: inline-flex;
+  font-size: 13px;
   align-items: center;
   justify-content: center;
   gap: 7px;
@@ -2019,7 +2076,10 @@ h2 { font-size: 17px; font-weight: 800; }
   .iv-form-grid { grid-template-columns: 1fr; }
   .modal-actions { flex-direction: column-reverse; }
   .modal-actions button { width: 100%; }
-  .course-access-dialog { width: 100%; }
+  .course-access-dialog { width: calc(100vw - 24px); max-width: 500px; }
+  .course-access-copy { padding-inline: 16px; }
+  .course-access-copy h2 { font-size: 18px; }
+  .modal-actions.course-access-actions { padding-inline: 16px; }
   .strategy-file-dialog { width: 100%; }
   .strategy-load-content { max-height: calc(100dvh - 180px); }
   .strategy-file-toast { right: 12px; bottom: 12px; }

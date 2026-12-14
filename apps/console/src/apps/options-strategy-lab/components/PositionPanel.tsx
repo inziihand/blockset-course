@@ -56,7 +56,13 @@ function PositionMatrix({
     <section className="card matrix-card">
       <div className="card-header matrix-header">
         <div className="matrix-title-group">
-          <h2>部位輸入 <InfoPopover text="正數＝買進，負數＝賣出" /></h2>
+          <h2>
+            部位輸入
+            <InfoPopover
+              label="部位輸入說明"
+              text="在對應履約價的 Call（買權）或 Put（賣權）欄輸入數量。正數＝買進，負數＝賣出，填 0 即可移除該部位。"
+            />
+          </h2>
         </div>
         <button
           type="button"

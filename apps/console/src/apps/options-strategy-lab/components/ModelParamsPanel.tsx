@@ -32,7 +32,7 @@ function ParameterPanel({ params, setParams, onOpenIvCalculator }: { params: Mod
         value={params.carryRate}
         {...CARRY_RATE_RANGE}
         onChange={(carryRate) => set({ carryRate })}
-        helpText="Black–Scholes 模型中的無風險利率 r；目前假設股利殖利率 q = 0"
+        helpText="Black–Scholes 模型使用無風險利率 r 將履約價折算為現值。這裡假設股利殖利率 q = 0。"
         showScale={false}
       />
     </section>

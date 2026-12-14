@@ -20,7 +20,7 @@ function SliderRow({ label, value, min, max, step, suffix, onChange, helpText, o
               <Calculator size={15} strokeWidth={2} />
             </button>
           ) : (
-            <InfoPopover text={helpText ?? label} />
+            <InfoPopover label={`${label}說明`} text={helpText ?? label} />
           )}
           {actions}
         </span>

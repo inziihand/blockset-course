@@ -1,0 +1,65 @@
+.options-strategy-lab-root .chart-title-with-help,
+.options-strategy-lab-root .summary-field-help {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.options-strategy-lab-root .compact-summary-header {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.options-strategy-lab-root .info-popover .info-popover-trigger {
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.options-strategy-lab-root .info-popover .field-help-labeled {
+  width: auto;
+  padding-inline: 4px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.options-strategy-lab-root .info-popover-panel {
+  width: min(304px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.options-strategy-lab-root .field-help-content {
+  display: grid;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  gap: 6px;
+}
+
+.options-strategy-lab-root .field-help-link {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 5px;
+  padding: 6px 2px;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.options-strategy-lab-root .field-help-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.options-strategy-lab-root .field-help-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}

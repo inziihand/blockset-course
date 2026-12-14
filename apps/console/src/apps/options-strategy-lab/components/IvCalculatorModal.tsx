@@ -8,6 +8,7 @@ import { EXPIRY_DAYS_RANGE } from '../constants';
 import { blackScholes, impliedVolatility } from '../logic/blackScholes';
 import DatePickerButton from './DatePickerButton';
 import NumberInputStepper from './NumberInputStepper';
+import CourseLink from './CourseLink';
 
 function IvCalculatorModal({
   rows,
@@ -57,7 +58,7 @@ function IvCalculatorModal({
         <div className="modal-header">
           <div>
             <h2>IV 反推計算器</h2>
-            <p>用市場價格反推出隱含波動率</p>
+            <p>固定其他條件，讓模型價格符合市場報價的波動率，就是隱含波動率（IV）。</p>
           </div>
           <button type="button" className="modal-close" onClick={onClose} aria-label="關閉 IV 反推計算器">
             <X size={18} strokeWidth={2} />
@@ -119,7 +120,11 @@ function IvCalculatorModal({
         <div className="iv-result-box">
           <span>反推 IV</span>
           {resultIv === null ? <b className="negative">無法反推</b> : <b>{(resultIv * 100).toFixed(2)}%</b>}
-          <small>若市場價格低於內在價或超出模型可解範圍，結果會顯示無法反推。</small>
+          <small>{resultIv === null
+            ? '請核對類型、標的價格、履約價與剩餘天數。市場價格須大於 0 且在模型可解範圍內。'
+            : '調整市場價格，觀察反推的 IV 如何變化。報價超出模型可解範圍時，會顯示「無法反推」。'}
+          </small>
+          <CourseLink source="tool_help" className="field-help-link">免費看第 2-6 單元操作示範</CourseLink>
         </div>
 
         <div className="modal-actions">
